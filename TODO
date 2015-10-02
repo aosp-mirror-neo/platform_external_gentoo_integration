@@ -1,0 +1,4 @@
+- set LINGUAS to ' ' to never install
+- disable nls support
+- filter out systemd files
+- rewrite SONAME libs and drop all the symlinks
