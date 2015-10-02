@@ -1,0 +1,8 @@
+#!/bin/sh
+exec \
+	"${ANDROID_TOOLCHAIN}/@CC@" \
+	@CFLAGS@ \
+	@LDFLAGS@ \
+	--sysroot "${ANDROID_PRODUCT_OUT}/@ROOT_SUBDIR@" \
+	-Wl,-rpath,/system/usr/lib \
+	"$@"
