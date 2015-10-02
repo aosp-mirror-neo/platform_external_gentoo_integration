@@ -1,0 +1,5 @@
+LOCAL_CC := $(HOST_OUT_EXECUTABLES)/3rd-party-compiler
+LOCAL_CXX := $(LOCAL_CC)
+LOCAL_ADDITIONAL_DEPENDENCIES := 3rd-party-packages
+
+include $(BUILD_EXECUTABLE)
