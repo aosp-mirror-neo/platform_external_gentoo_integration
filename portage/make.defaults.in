@@ -1,0 +1,25 @@
+# AUTO GENERATED.  DO NOT TOUCH.  DO NOT ASK OTHERS TO TOUCH.
+
+# Stub line to make the others below more consistent.  Needs to come first.
+USE=""
+
+# We do not use/support PAM under Android.
+USE="${USE} -pam"
+
+# No support for translations.  You'll have to handle them yourself.
+USE="${USE} -nls"
+
+# We do not allow passwords to change, so checking them is pointless.
+USE="${USE} -cracklib"
+
+# We handle firewalls/etc... differently.
+USE="${USE} -tcpd"
+
+# We do not expect command line tools to be all that interactive.
+USE="${USE} -ncurses -readline"
+
+# No support for graphics stacks.
+USE="${USE} -dri -X -gtk -qt4 -qt5"
+
+# We do not utilize udev or systemd.
+USE="${USE} -udev -systemd"

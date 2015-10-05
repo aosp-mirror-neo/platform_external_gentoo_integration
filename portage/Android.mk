@@ -87,6 +87,20 @@ $(package.provided): $(LOCAL_PATH)/package.provided.in
 
 include $(CLEAR_VARS)
 
+LOCAL_MODULE := make.defaults
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(3RD_PARTY_ROOT)/etc/portage/profile
+3RD_PARTY_CONFIGS += $(LOCAL_MODULE_PATH)/$(LOCAL_MODULE)
+
+include $(BUILD_SYSTEM)/base_rules.mk
+
+make.defaults := $(intermediates)/make.defaults
+$(make.defaults): $(LOCAL_PATH)/make.defaults.in
+	$(hide)mkdir -p $(dir $@)
+	$(hide)cp $< $@
+
+include $(CLEAR_VARS)
+
 LOCAL_MODULE := gentoo.conf
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(3RD_PARTY_ROOT)/etc/portage/repos.conf
