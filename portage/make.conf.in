@@ -7,7 +7,6 @@ ROOTPATH="/usr/bin:/bin:/usr/sbin:/sbin:${PORTAGE_PREFIX}/usr/bin:${ANDROID_BUIL
 
 ACCEPT_KEYWORDS="~${ARCH}"
 
-PORTAGE_BUNZIP2_COMMAND="bzip2"
 FEATURES="-sandbox -usersandbox"
 EMERGE_DEFAULT_OPTS="--root-deps=rdeps --quiet-build y --jobs 4"
 
