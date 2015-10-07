@@ -10,6 +10,14 @@ ACCEPT_KEYWORDS="~${ARCH}"
 FEATURES="-sandbox -usersandbox"
 EMERGE_DEFAULT_OPTS="--root-deps=rdeps --quiet-build y --jobs 4"
 
+# Fetch from Google maintained mirrors as we keep archives in sync with the
+# ebuilds we have in our local checkout.  Upstream Gentoo will expire things
+# as their ebuilds update.
+GENTOO_MIRRORS="
+	https://commondatastorage.googleapis.com/chromeos-localmirror
+	https://commondatastorage.googleapis.com/chromeos-mirror/gentoo
+"
+
 COMMON_OBJ="@COMMON_OBJ@"
 DISTDIR="${COMMON_OBJ}/distdir"
 
