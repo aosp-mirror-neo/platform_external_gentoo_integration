@@ -1,14 +1,14 @@
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := 3rd-party-compiler
+LOCAL_MODULE := 3rd-party-gcc
 LOCAL_MODULE_CLASS := EXECUTABLES
 LOCAL_IS_HOST_MODULE := true
 
 include $(BUILD_SYSTEM)/base_rules.mk
 
 compiler = $(intermediates)/$(LOCAL_MODULE)
-$(compiler): $(LOCAL_PATH)/3rd-party-compiler.in
+$(compiler): $(LOCAL_PATH)/$(LOCAL_MODULE).in
 	@mkdir -p $(dir $@)
 	$(hide): $(PRODUCT_OUT) $(TARGET_OUT_INTERMEDIATE_LIBRARIES)
 	$(hide)sed \

@@ -1,4 +1,4 @@
-LOCAL_CC := $(HOST_OUT_EXECUTABLES)/3rd-party-compiler
+LOCAL_CC := $(HOST_OUT_EXECUTABLES)/3rd-party-gcc
 LOCAL_CXX := $(LOCAL_CC)
 LOCAL_ADDITIONAL_DEPENDENCIES := 3rd-party-packages
 

@@ -3,7 +3,7 @@ LOCAL_PATH := $(call my-dir)
 # Only load these subdirs when 3rd party packages have been requested.
 ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
 
-3RD_PARTY_COMPILER = $(HOST_OUT_EXECUTABLES)/3rd-party-compiler
+3RD_PARTY_COMPILER := $(HOST_OUT_EXECUTABLES)/3rd-party-gcc
 
 TARGET_OUT_GENTOO := $(TARGET_OUT_INTERMEDIATES)/gentoo
 TARGET_OUT_COMMON_GENTOO := $(TARGET_OUT_COMMON_INTERMEDIATES)/gentoo
@@ -15,7 +15,7 @@ include $(call all-subdir-makefiles)
 
 # Actually run the emerge command for the specific package.
 %.emerge: TARGET_TO_ATOM = $(notdir $(patsubst %/,%,$(dir $(1))))/$(notdir $(1:.emerge=))
-%.emerge: | $(HOST_OUT_EXECUTABLES)/3rd-party-compiler $(3RD_PARTY_WRAPPERS) $(3RD_PARTY_CONFIGS)
+%.emerge: | $(3RD_PARTY_COMPILER) $(3RD_PARTY_WRAPPERS) $(3RD_PARTY_CONFIGS)
 	$(hide)mkdir -p $(dir $@) $(TARGET_OUT_GENTOO)/tmp
 	$(hide)emerge $(call TARGET_TO_ATOM,$@)
 	$(hide)3rd-party-merge \
