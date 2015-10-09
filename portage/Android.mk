@@ -53,7 +53,7 @@ make.conf := $(intermediates)/make.conf
 $(make.conf): $(LOCAL_PATH)/make.conf.in $(make.profile)
 	$(hide)mkdir -p $(dir $@)
 	$(hide)sed \
-		-e 's:@CC@:$(notdir $(3RD_PARTY_COMPILER)):g' \
+		-e 's:@CC@:$(notdir $(3RD_PARTY_CC)):g' \
 		-e 's:@CXX@:$(notdir $(TARGET_CXX)):g' \
 		-e 's:@AR@:$(notdir $(TARGET_AR)):g' \
 		-e 's:@RANLIB@:$(notdir $(TARGET_RANLIB)):g' \
