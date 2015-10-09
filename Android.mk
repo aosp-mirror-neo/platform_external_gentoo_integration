@@ -4,6 +4,7 @@ LOCAL_PATH := $(call my-dir)
 ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
 
 3RD_PARTY_COMPILER := $(HOST_OUT_EXECUTABLES)/3rd-party-gcc
+3RD_PARTY_PKG_CONFIG := $(HOST_OUT_EXECUTABLES)/3rd-party-pkg-config
 
 TARGET_OUT_GENTOO := $(TARGET_OUT_INTERMEDIATES)/gentoo
 TARGET_OUT_COMMON_GENTOO := $(TARGET_OUT_COMMON_INTERMEDIATES)/gentoo
@@ -11,6 +12,8 @@ TARGET_OUT_COMMON_GENTOO := $(TARGET_OUT_COMMON_INTERMEDIATES)/gentoo
 3RD_PARTY_ROOT_SUBDIR := $(patsubst $(PRODUCT_OUT)/%,%,$(3RD_PARTY_ROOT))
 
 # We have to include subdirs first as they set up some vars we use below.
+3RD_PARTY_CONFIGS :=
+3RD_PARTY_WRAPPERS :=
 include $(call all-subdir-makefiles)
 
 # Actually run the emerge command for the specific package.

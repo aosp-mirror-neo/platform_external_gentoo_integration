@@ -35,8 +35,6 @@ include $(CLEAR_VARS)
 # Create /etc/portage config files.
 #
 
-3RD_PARTY_CONFIGS :=
-
 make.profile := $(3RD_PARTY_ROOT)/etc/portage/make.profile
 $(make.profile):
 	$(hide)mkdir -p $(dir $@)
@@ -63,6 +61,7 @@ $(make.conf): $(LOCAL_PATH)/make.conf.in $(make.profile)
 		-e 's:@OBJCOPY@:$(notdir $(TARGET_OBJCOPY)):g' \
 		-e 's:@STRIP@:$(notdir $(TARGET_STRIP)):g' \
 		-e 's:@READELF@:$(notdir $(TARGET_READELF)):g' \
+		-e 's:@PKG_CONFIG@:$(notdir $(3RD_PARTY_PKG_CONFIG)):g' \
 		-e 's:@ARCH@:$(TARGET_ARCH):g' \
 		-e 's:@CBUILD@:$(CBUILD):g' \
 		-e 's:@CHOST@:$(CHOST):g' \
@@ -117,8 +116,6 @@ $(gentoo.conf): $(LOCAL_PATH)/repos.conf.in
 # Create various bin/ wrappers.
 # XXX: These contain product specific paths and should not.
 #
-
-3RD_PARTY_WRAPPERS :=
 
 include $(CLEAR_VARS)
 

@@ -1,0 +1,5 @@
+#!/bin/sh
+sysroot="${ANDROID_PRODUCT_OUT}/@ROOT_SUBDIR@"
+PKG_CONFIG_LIBDIR="$(printf '%s:' "${sysroot}"/usr/*/pkgconfig)" \
+PKG_CONFIG_SYSROOT_DIR="${sysroot}" \
+exec pkg-config "$@"
