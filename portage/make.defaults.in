@@ -3,6 +3,9 @@
 # Stub line to make the others below more consistent.  Needs to come first.
 USE=""
 
+# No support for fortran/openmp.
+USE="${USE} -fortran -openmp"
+
 # We do not use/support PAM under Android.
 USE="${USE} -pam"
 
