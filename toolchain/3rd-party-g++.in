@@ -1,0 +1,10 @@
+#!/bin/sh
+exec \
+	"${ANDROID_TOOLCHAIN}/@CXX@" \
+	@CXXFLAGS@ \
+	@LDFLAGS@ \
+	--sysroot "${ANDROID_PRODUCT_OUT}/@ROOT_SUBDIR@" \
+	-Wl,-rpath,/system/usr/lib \
+	-Wl,-lc++ \
+	-frtti \
+	"$@"
