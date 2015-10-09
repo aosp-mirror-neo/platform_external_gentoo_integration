@@ -10,8 +10,7 @@ include $(BUILD_SYSTEM)/base_rules.mk
 
 compiler = $(intermediates)/$(LOCAL_MODULE)
 $(compiler): $(LOCAL_PATH)/$(LOCAL_MODULE).in
-	@mkdir -p $(dir $@)
-	$(hide): $(PRODUCT_OUT) $(TARGET_OUT_INTERMEDIATE_LIBRARIES)
+	$(hide)mkdir -p $(dir $@)
 	$(hide)sed \
 		-e 's:@CC@:$(notdir $(TARGET_CC)):' \
 		-e 's:@CFLAGS@:$(foreach p,$(TARGET_C_INCLUDES),-isystem "$${ANDROID_BUILD_TOP}/$(p)"):' \
@@ -35,7 +34,7 @@ include $(BUILD_SYSTEM)/base_rules.mk
 
 compiler = $(intermediates)/$(LOCAL_MODULE)
 $(compiler): $(LOCAL_PATH)/$(LOCAL_MODULE).in
-	@mkdir -p $(dir $@)
+	$(hide)mkdir -p $(dir $@)
 	$(hide): $(PRODUCT_OUT) $(TARGET_OUT_INTERMEDIATE_LIBRARIES)
 	$(hide)sed \
 		-e 's:@ROOT_SUBDIR@:$(3RD_PARTY_ROOT_SUBDIR):g' \
