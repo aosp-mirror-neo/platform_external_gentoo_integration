@@ -1,0 +1,5 @@
+# AUTO GENERATED.  DO NOT TOUCH.  DO NOT ASK OTHERS TO TOUCH.
+
+# Make sure the right C library is active.
+-elibc_bionic
+elibc_glibc

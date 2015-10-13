@@ -1,5 +1,11 @@
 # AUTO GENERATED.  DO NOT TOUCH.  DO NOT ASK OTHERS TO TOUCH.
 
+# Various GNU packages try to install this file when no one should be.
+INSTALL_MASK="charset.alias"
+
+# We use Bionic for our C library.
+ELIBC="bionic"
+
 # Stub line to make the others below more consistent.  Needs to come first.
 USE=""
 
@@ -26,3 +32,6 @@ USE="${USE} -dri -X -gtk -qt4 -qt5"
 
 # We do not utilize udev or systemd.
 USE="${USE} -udev -systemd"
+
+# We want shared libs everywhere!
+USE="${USE} -static-libs"

@@ -1,0 +1,4 @@
+# AUTO GENERATED.  DO NOT TOUCH.  DO NOT ASK OTHERS TO TOUCH.
+
+# This requires mime data which requires libxml2 which requires glob.
+dev-libs/glib -mime

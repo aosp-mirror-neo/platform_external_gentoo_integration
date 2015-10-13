@@ -100,6 +100,48 @@ $(make.defaults): $(LOCAL_PATH)/make.defaults.in
 
 include $(CLEAR_VARS)
 
+LOCAL_MODULE := package.use
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(3RD_PARTY_ROOT)/etc/portage/profile
+3RD_PARTY_CONFIGS += $(LOCAL_MODULE_PATH)/$(LOCAL_MODULE)
+
+include $(BUILD_SYSTEM)/base_rules.mk
+
+package.use := $(intermediates)/$(LOCAL_MODULE)
+$(package.use): $(LOCAL_PATH)/$(LOCAL_MODULE).in
+	$(hide)mkdir -p $(dir $@)
+	$(hide)cp $< $@
+
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := use.force
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(3RD_PARTY_ROOT)/etc/portage/profile
+3RD_PARTY_CONFIGS += $(LOCAL_MODULE_PATH)/$(LOCAL_MODULE)
+
+include $(BUILD_SYSTEM)/base_rules.mk
+
+use.force := $(intermediates)/$(LOCAL_MODULE)
+$(use.force): $(LOCAL_PATH)/$(LOCAL_MODULE).in
+	$(hide)mkdir -p $(dir $@)
+	$(hide)cp $< $@
+
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := use.mask
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_PATH := $(3RD_PARTY_ROOT)/etc/portage/profile
+3RD_PARTY_CONFIGS += $(LOCAL_MODULE_PATH)/$(LOCAL_MODULE)
+
+include $(BUILD_SYSTEM)/base_rules.mk
+
+use.mask := $(intermediates)/$(LOCAL_MODULE)
+$(use.mask): $(LOCAL_PATH)/$(LOCAL_MODULE).in
+	$(hide)mkdir -p $(dir $@)
+	$(hide)cp $< $@
+
+include $(CLEAR_VARS)
+
 LOCAL_MODULE := gentoo.conf
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(3RD_PARTY_ROOT)/etc/portage/repos.conf
