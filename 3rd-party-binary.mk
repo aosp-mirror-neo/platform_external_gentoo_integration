@@ -1,5 +1,6 @@
 LOCAL_CC := $(HOST_OUT_EXECUTABLES)/3rd-party-gcc
 LOCAL_CXX := $(HOST_OUT_EXECUTABLES)/3rd-party-g++
 LOCAL_ADDITIONAL_DEPENDENCIES := 3rd-party-packages
+LOCAL_CLANG := false
 
 include $(BUILD_EXECUTABLE)
