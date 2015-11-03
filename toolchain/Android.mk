@@ -9,7 +9,7 @@ LOCAL_IS_HOST_MODULE := true
 include $(BUILD_SYSTEM)/base_rules.mk
 
 compiler = $(intermediates)/$(LOCAL_MODULE)
-$(compiler): $(LOCAL_PATH)/$(LOCAL_MODULE).in
+$(compiler): $(LOCAL_PATH)/$(LOCAL_MODULE).in | $(3RD_PARTY_SYSTEM_DEPS)
 	$(hide)mkdir -p $(dir $@)
 	$(hide)sed \
 		-e 's:@CC@:$(notdir $(TARGET_CC)):' \
@@ -33,7 +33,7 @@ LOCAL_IS_HOST_MODULE := true
 include $(BUILD_SYSTEM)/base_rules.mk
 
 compiler = $(intermediates)/$(LOCAL_MODULE)
-$(compiler): $(LOCAL_PATH)/$(LOCAL_MODULE).in
+$(compiler): $(LOCAL_PATH)/$(LOCAL_MODULE).in | $(3RD_PARTY_SYSTEM_DEPS)
 	$(hide)mkdir -p $(dir $@)
 	$(hide)sed \
 		-e 's:@CXX@:$(notdir $(TARGET_CXX)):' \

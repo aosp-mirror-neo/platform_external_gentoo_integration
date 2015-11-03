@@ -12,6 +12,10 @@ TARGET_OUT_COMMON_GENTOO := $(TARGET_OUT_COMMON_INTERMEDIATES)/gentoo
 3RD_PARTY_ROOT := $(TARGET_OUT_GENTOO)/root
 3RD_PARTY_ROOT_SUBDIR := $(patsubst $(PRODUCT_OUT)/%,%,$(3RD_PARTY_ROOT))
 
+# These are system packages that we assume are always available before we can
+# compile anything at all.  Basically we need a functional C/C++ compiler.
+3RD_PARTY_SYSTEM_DEPS := libc libc++ libdl libm libstdc++
+
 # We have to include subdirs first as they set up some vars we use below.
 3RD_PARTY_CONFIGS :=
 3RD_PARTY_WRAPPERS :=
