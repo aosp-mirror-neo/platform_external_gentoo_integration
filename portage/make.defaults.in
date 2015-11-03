@@ -15,6 +15,9 @@ USE="${USE} -fortran -openmp"
 # We do not use/support PAM under Android.
 USE="${USE} -pam"
 
+# Android does not have support for SystemV shared memory or ipc.
+USE="${USE} -shm"
+
 # No support for translations.  You'll have to handle them yourself.
 USE="${USE} -nls"
 
