@@ -1,5 +1,8 @@
 LOCAL_PATH := $(call my-dir)
 
+EXTERNAL_PACKAGES := $(dir $(LOCAL_PATH))/external-packages
+EXTERNAL_PACKAGES_INCLUDE := $(EXTERNAL_PACKAGES)/include
+
 include $(CLEAR_VARS)
 
 LOCAL_MODULE := 3rd-party-gcc
@@ -13,7 +16,7 @@ $(compiler): $(LOCAL_PATH)/$(LOCAL_MODULE).in | $(3RD_PARTY_SYSTEM_DEPS)
 	$(hide)mkdir -p $(dir $@)
 	$(hide)sed \
 		-e 's:@CC@:$(notdir $(TARGET_CC)):' \
-		-e 's:@CFLAGS@:$(foreach p,$(TARGET_C_INCLUDES),-isystem "$${ANDROID_BUILD_TOP}/$(p)"):' \
+		-e 's:@CFLAGS@:$(foreach p,$(TARGET_C_INCLUDES) $(EXTERNAL_PACKAGES_INCLUDE),-isystem "$${ANDROID_BUILD_TOP}/$(p)"):' \
 		-e 's:@LDFLAGS@:-B"$(patsubst $(PRODUCT_OUT)/%,$${ANDROID_PRODUCT_OUT}/%,$(TARGET_OUT_INTERMEDIATE_LIBRARIES))":' \
 		-e 's:@ROOT_SUBDIR@:$(3RD_PARTY_ROOT_SUBDIR):g' \
 		$< > $@.tmp \
