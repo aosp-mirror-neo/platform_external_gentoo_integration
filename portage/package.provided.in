@@ -23,6 +23,9 @@ app-misc/ca-certificates-20150826
 # the device.
 virtual/editor-0
 
+# Android has its own logging system.
+virtual/logger-0
+
 # No need to run the PM on the device itself.
 # Version matches the portage prefix snapshot we're running off of.
 sys-apps/portage-2.2.14
