@@ -5,7 +5,6 @@ BINDIR := $(PORTAGE_PREFIX)/usr/bin
 
 define CREATE_WRAPPER
 	$(hide)mkdir -p $(dir $@)
-	$(hide) echo $(HOST_OUT) $(3RD_PARTY_ROOT)
 	$(hide)sed \
 		-e 's:@ROOT_SUBDIR@:$(3RD_PARTY_ROOT_SUBDIR):g' \
 		-e 's:@BIN@:$(BINDIR)/$(notdir $@):' \
@@ -68,6 +67,7 @@ $(make.conf): $(LOCAL_PATH)/make.conf.in $(make.profile)
 		-e 's:@COMMON_OBJ@:$${ANDROID_BUILD_TOP}/$(TARGET_OUT_COMMON_GENTOO):' \
 		-e 's:@PRODUCT_OBJ@:$${ANDROID_PRODUCT_OUT}/obj/gentoo:g' \
 		-e 's:@PORTAGE_PREFIX@:$(PORTAGE_PREFIX):g' \
+		-e 's:@LIBDIR@:$(3RD_PARTY_LIBDIR):' \
 		$< > $@
 
 include $(CLEAR_VARS)

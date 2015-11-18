@@ -4,5 +4,5 @@ exec \
 	@CFLAGS@ \
 	@LDFLAGS@ \
 	--sysroot "${ANDROID_PRODUCT_OUT}/@ROOT_SUBDIR@" \
-	-Wl,-rpath,/system/usr/lib \
+	-Wl,-rpath,/system/usr/@LIBDIR@ \
 	"$@"

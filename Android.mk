@@ -3,6 +3,12 @@ LOCAL_PATH := $(call my-dir)
 # Only load these subdirs when 3rd party packages have been requested.
 ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
 
+ifeq ($(TARGET_IS_64_BIT),true)
+3RD_PARTY_LIBDIR := lib64
+else
+3RD_PARTY_LIBDIR := lib
+endif
+
 3RD_PARTY_CC := $(HOST_OUT_EXECUTABLES)/3rd-party-gcc
 3RD_PARTY_CXX := $(HOST_OUT_EXECUTABLES)/3rd-party-g++
 3RD_PARTY_PKG_CONFIG := $(HOST_OUT_EXECUTABLES)/3rd-party-pkg-config
