@@ -3,6 +3,13 @@
 # Various GNU packages try to install this file when no one should be.
 INSTALL_MASK="charset.alias"
 
+# Currently no support for python-3 as it does not cross-compile.  If we do
+# enable it, it also means both py2.7 and py3.x get installed simultaneously
+# which is (usually) a waste of resources.  We'll wait for such a request to
+# figure out how to integrate things nicely into the build.
+PYTHON_TARGETS="-* python2_7"
+PYTHON_SINGLE_TARGET="-* python2_7"
+
 # We use Bionic for our C library.
 ELIBC="bionic"
 
