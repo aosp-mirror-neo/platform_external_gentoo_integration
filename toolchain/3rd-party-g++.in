@@ -1,4 +1,9 @@
 #!/bin/sh
+# Reject attempts to include or link host paths.
+if echo " $* " | grep -qE '[[:space:]]-[IL][[:space:]]*(/+usr)?/+((local|X11R6)/+)?(include|lib)'; then
+  echo "$0: poisoned host path detected: $*" >&2
+  exit 1
+fi
 exec \
 	"${ANDROID_TOOLCHAIN}/@CXX@" \
 	@CXXFLAGS@ \
