@@ -72,7 +72,7 @@ include $(call all-subdir-makefiles)
 3RD_PARTY_EXTERNAL_DEPS += $(filter $(3RD_PARTY_EXTERNAL_LIBS),$(product_MODULES) $(PRODUCT_PACKAGES))
 
 # Actually run the emerge command for the specific package.
-%.emerge: TARGET_TO_ATOM = $(notdir $(patsubst %/,%,$(dir $(1))))/$(notdir $(1:.emerge=))
+TARGET_TO_ATOM = $(notdir $(patsubst %/,%,$(dir $(1))))/$(notdir $(1:.emerge=))
 %.emerge: | $(3RD_PARTY_WRAPPERS) $(3RD_PARTY_CONFIGS) $(3RD_PARTY_EXTERNAL_DEPS)
 	$(hide)mkdir -p $(dir $@) $(TARGET_OUT_GENTOO)/tmp
 	$(hide)emerge $(call TARGET_TO_ATOM,$@)
