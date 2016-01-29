@@ -32,7 +32,7 @@ app-admin/python-updater-0.13
 
 # We don't tweak runtime knobs on the device itself.
 app-admin/eselect-1.4.5
-app-eselect/eselect-python-20140125
+app-eselect/eselect-python-99999999
 
 # Some packages are provided by external/ and such instead.
 # We use a large -r# so that various changes in ebuilds don't try to pull
