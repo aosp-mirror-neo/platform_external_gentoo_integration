@@ -1,8 +1,5 @@
 LOCAL_PATH := $(call my-dir)
 
-# Only load these subdirs when 3rd party packages have been requested.
-ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
-
 # Make sure they don't try putting quotes into the string.
 # We'll take care of that for them.
 ifneq (,$(findstring ',$(PRODUCT_3RD_PARTY_PACKAGES))$(findstring ",$(PRODUCT_3RD_PARTY_PACKAGES)))
@@ -90,6 +87,7 @@ include $(BUILD_SYSTEM)/base_rules.mk
 LOCAL_BUILT_MODULE := $(intermediates)/$(LOCAL_MODULE)
 $(LOCAL_BUILT_MODULE): $(LOCAL_ADDITIONAL_DEPENDENCIES)
 	$(hide)mkdir -p $(dir $@) $(TARGET_OUT_GENTOO)/tmp
+ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
 	$(hide)\
 		printf '%s\n' $(3RD_PARTY_PACKAGES_QUOTED) | LC_ALL=C sort > $@.tmp; \
 		if cmp $@.tmp $@ 2>/dev/null; then \
@@ -102,6 +100,5 @@ $(LOCAL_BUILT_MODULE): $(LOCAL_ADDITIONAL_DEPENDENCIES)
 			--input-root $(3RD_PARTY_ROOT) \
 			--output-root $(TARGET_OUT) \
 			--make-root $(TARGET_OUT_GENTOO)/mk-installed
-	$(hide)touch $@
-
 endif
+	$(hide)touch $@
