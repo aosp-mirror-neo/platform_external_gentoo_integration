@@ -94,8 +94,8 @@ ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
 			mv $@.tmp $@; \
 			exit 0; \
 		fi; \
-		emerge -uN $(3RD_PARTY_PACKAGES_QUOTED) || exit; \
-		3rd-party-merge \
+		$(HOST_OUT_EXECUTABLES)/emerge -uN $(3RD_PARTY_PACKAGES_QUOTED) || exit; \
+		$(HOST_OUT_EXECUTABLES)/3rd-party-merge \
 			$(patsubst %,--package %,$(3RD_PARTY_PACKAGES_QUOTED)) \
 			--input-root $(3RD_PARTY_ROOT) \
 			--output-root $(TARGET_OUT) \
