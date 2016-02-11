@@ -85,6 +85,8 @@ include $(BUILD_SYSTEM)/base_rules.mk
 
 3RD_PARTY_PACKAGES_QUOTED := $(patsubst %,'%',$(PRODUCT_3RD_PARTY_PACKAGES))
 LOCAL_BUILT_MODULE := $(intermediates)/$(LOCAL_MODULE)
+# The ANDROID_xxx vars are recreated like envsetup.sh does.  They are used in
+# cases like `make PRODUCT-<product>-eng` which doesn't source envsetup.sh.
 $(LOCAL_BUILT_MODULE): $(LOCAL_ADDITIONAL_DEPENDENCIES)
 	$(hide)mkdir -p $(dir $@) $(TARGET_OUT_GENTOO)/tmp
 ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
@@ -94,6 +96,10 @@ ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
 			mv $@.tmp $@; \
 			exit 0; \
 		fi; \
+		export ANDROID_TOOLCHAIN="$(PWD)/$(TARGET_TOOLCHAIN_ROOT)/bin"; \
+		export ANDROID_BUILD_PATHS="$(PWD)/$(HOST_OUT_EXECUTABLES):$${ANDROID_TOOLCHAIN}:$(ANDROID_BUILD_PATHS)"; \
+		export ANDROID_PRODUCT_OUT="$(PWD)/$(PRODUCT_OUT)"; \
+		export ANDROID_BUILD_TOP="$(PWD)"; \
 		$(HOST_OUT_EXECUTABLES)/emerge -uN $(3RD_PARTY_PACKAGES_QUOTED) || exit; \
 		$(HOST_OUT_EXECUTABLES)/3rd-party-merge \
 			$(patsubst %,--package %,$(3RD_PARTY_PACKAGES_QUOTED)) \
