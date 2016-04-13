@@ -89,7 +89,7 @@ LOCAL_BUILT_MODULE := $(intermediates)/$(LOCAL_MODULE)
 # cases like `make PRODUCT-<product>-eng` which doesn't source envsetup.sh.
 $(LOCAL_BUILT_MODULE): $(LOCAL_ADDITIONAL_DEPENDENCIES)
 	$(hide)mkdir -p $(dir $@) $(TARGET_OUT_GENTOO)/tmp
-ifneq ($(PRODUCT_3RD_PARTY_PACKAGES),)
+ifneq ($(strip $(PRODUCT_3RD_PARTY_PACKAGES)),)
 	$(hide)\
 		printf '%s\n' $(3RD_PARTY_PACKAGES_QUOTED) | LC_ALL=C sort > $@.tmp; \
 		if cmp $@.tmp $@ 2>/dev/null; then \
